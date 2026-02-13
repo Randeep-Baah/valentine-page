@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rachael 💙</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+        background: linear-gradient(135deg, #f8cdda, #f48fb1);
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 2.8rem;
+        color: #c2185b; /* same original color for all h1 text */
+        margin: 10px 0;
+    }
+
+    h2 {
+        color: #ad1457;
+        font-weight: normal;
+        margin: 10px 0;
+    }
+
+    .page {
+        display: none;
+    }
+
+    .active {
+        display: block;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 1.2rem;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.3s ease;
+    }
+
+    #yesBtn, #btn100, #btn1000, #backBtn {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #e53935;
+        color: white;
+        position: absolute;
+    }
+
+    img {
+        width: 220px;
+        margin-top: 10px;
+        border-radius: 20px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+        from { transform: translateY(0); }
+        to { transform: translateY(-15px); }
+    }
+
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: #fff;
+        top: 0;
+        animation: fall 3s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <h1>Rachael <span style="color:#2196F3;">💙</span></h1>
+    <h1>Will you be my Valentine?</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h1>Are you sure? 😏</h1>
+    <button id="btn100">100%</button>
+    <button id="btn1000">1000%</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="pageFinal" class="page">
+    <h1>Yasss! 🥳</h1>
+    <h2>Bruh… you got a bad memory 😆</h2>
+    <img src="Ziggy.JPG" alt="My Dogo">
+    <h2>You got movers coming your way 🚛</h2>
+    <h2>Hot handsome guys 😈</h2>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const btn100 = document.getElementById("btn100");
+    const btn1000 = document.getElementById("btn1000");
+
+    let scale100 = 1;
+    let scale1000 = 1;
+
+    function showPage(pageId) {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.getElementById(pageId).classList.add("active");
+
+        if(pageId === "pageFinal") {
+            createConfetti(100);
+        }
+    }
+
+    // No button runs away
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    yesBtn.onclick = () => showPage("page2");
+
+    // 100% shrinks, 1000% grows
+    btn100.onclick = () => {
+        scale100 -= 0.15;
+        scale1000 += 0.15;
+
+        if (scale100 <= 0.3) {
+            btn100.style.display = "none";
+        } else {
+            btn100.style.transform = `scale(${scale100})`;
+        }
+
+        btn1000.style.transform = `scale(${scale1000})`;
+    };
+
+    // 1000% clicked → final page
+    btn1000.onclick = () => showPage("pageFinal");
+
+    // Confetti generator
+    function createConfetti(amount) {
+        for(let i=0; i<amount; i++){
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 70%)`;
+            confetti.style.animationDuration = 2 + Math.random()*2 + "s";
+            document.body.appendChild(confetti);
+
+            // Remove confetti after animation
+            setTimeout(() => confetti.remove(), 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
